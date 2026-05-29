@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "589336485944",
+    "project_id": "restaurant-app-10e6b",
+    "storage_bucket": "restaurant-app-10e6b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:589336485944:android:337a8cb708d8b79ff646cd",
+        "android_client_info": {
+          "package_name": "com.example.restaurantapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmYE-Vgy8Mi6KZXG0Z2Ejveqqp6I-zoXo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
