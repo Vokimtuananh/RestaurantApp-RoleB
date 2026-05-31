@@ -1,13 +1,33 @@
 {
   "project_info": {
-    "project_number": "589336485944",
-    "project_id": "restaurant-app-10e6b",
-    "storage_bucket": "restaurant-app-10e6b.firebasestorage.app"
+    "project_number": "103297300167",
+    "firebase_url": "https://appdoan-fcdb4-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "appdoan-fcdb4",
+    "storage_bucket": "appdoan-fcdb4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:589336485944:android:337a8cb708d8b79ff646cd",
+        "mobilesdk_app_id": "1:103297300167:android:9497064ec2c9fc98db70e2",
+        "android_client_info": {
+          "package_name": "com.example.appdoan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVro2I6UTPYUULMTrz0MJl941OpFvVxbI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:103297300167:android:8731f9bb5dd24908db70e2",
         "android_client_info": {
           "package_name": "com.example.restaurantapp"
         }
@@ -15,7 +35,26 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDmYE-Vgy8Mi6KZXG0Z2Ejveqqp6I-zoXo"
+          "current_key": "AIzaSyCVro2I6UTPYUULMTrz0MJl941OpFvVxbI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:103297300167:android:09182de91776ac61db70e2",
+        "android_client_info": {
+          "package_name": "com.yourapp.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCVro2I6UTPYUULMTrz0MJl941OpFvVxbI"
         }
       ],
       "services": {
