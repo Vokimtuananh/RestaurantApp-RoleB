@@ -2,8 +2,10 @@ package com.example.restaurantapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.viewpager2.widget.ViewPager2;
@@ -18,43 +20,39 @@ public class MainActivity extends AppCompatActivity {
 
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
-    private androidx.appcompat.widget.Toolbar toolbar;
+    private Toolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Ánh xạ các thành phần giao diện
+        // Ánh xạ View
         drawerLayout = findViewById(R.id.drawerLayout);
         navigationView = findViewById(R.id.navigationView);
         toolbar = findViewById(R.id.toolbar);
         TabLayout tabLayout = findViewById(R.id.tabLayout);
         ViewPager2 viewPager = findViewById(R.id.viewPager);
 
-        // 2. Cấu hình nút Hamburger (3 gạch) để mở Menu
+        // Cấu hình Toolbar và Drawer
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(this, drawerLayout, toolbar, R.string.app_name, R.string.app_name);
         drawerLayout.addDrawerListener(toggle);
         toggle.syncState();
 
-        // 3. Xử lý sự kiện khi bấm vào các mục trong Menu trượt
+        // Xử lý sự kiện click Menu
+        navigationView.setCheckedItem(R.id.nav_orders);
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
-
             if (id == R.id.nav_menu) {
-                // Chuyển sang trang Quản lý Thực đơn
                 startActivity(new Intent(MainActivity.this, MenuActivity.class));
             } else if (id == R.id.nav_stats) {
-                // Chuyển sang trang Thống kê
                 startActivity(new Intent(MainActivity.this, StatisticsActivity.class));
             }
-
-            // Đóng menu sau khi chọn xong
             drawerLayout.closeDrawer(GravityCompat.START);
             return true;
         });
 
-        // 4. Code cấu hình ViewPager 3 Tab (GIỮ NGUYÊN NHƯ CŨ)
+        // Cấu hình ViewPager2 (3 Tab Đơn Hàng)
         ViewPagerAdapter pagerAdapter = new ViewPagerAdapter(this);
         pagerAdapter.addFragment(new OrderListFragment(Arrays.asList("pending")), "Đơn mới");
         pagerAdapter.addFragment(new OrderListFragment(Arrays.asList("confirmed", "preparing")), "Đang xử lý");
@@ -65,15 +63,14 @@ public class MainActivity extends AppCompatActivity {
         new TabLayoutMediator(tabLayout, viewPager,
                 (tab, position) -> tab.setText(pagerAdapter.getTitle(position))
         ).attach();
-        // Xử lý nút Back chuẩn mới (Đặt ở cuối hàm onCreate)
-        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+
+        // Xử lý nút Back của điện thoại
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    // Nếu Menu đang mở thì đóng Menu lại
                     drawerLayout.closeDrawer(GravityCompat.START);
                 } else {
-                    // Nếu Menu đã đóng thì thoát app
                     finish();
                 }
             }
